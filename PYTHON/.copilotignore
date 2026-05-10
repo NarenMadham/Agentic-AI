@@ -1,0 +1,4 @@
+# Disable GitHub Copilot suggestions for practice files
+# This allows you to learn and practice without autocomplete hints
+
+*_practice.py

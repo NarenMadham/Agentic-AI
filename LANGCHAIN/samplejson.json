@@ -1,0 +1,196 @@
+{
+  "enterprise_backbone_v5": {
+    "network_infrastructure": {
+      "global_gateways": [
+        {
+          "gateway_id": "GW-HYD-01",
+          "location": "Hyderabad, IN",
+          "ip_v4": "10.10.100.1",
+          "status": "online",
+          "load_balancing": {
+            "algorithm": "weighted_round_robin",
+            "active_nodes": 124,
+            "failover_configured": true
+          }
+        },
+        {
+          "gateway_id": "GW-SJC-01",
+          "location": "San Jose, US",
+          "ip_v4": "10.20.100.1",
+          "status": "online",
+          "load_balancing": {
+            "algorithm": "least_connections",
+            "active_nodes": 210,
+            "failover_configured": true
+          }
+        }
+      ],
+      "cdn_nodes": {
+        "edge_cache_enabled": true,
+        "nodes": [
+          {
+            "id": "E-001",
+            "region": "APAC",
+            "latency_ms": 12,
+            "traffic_percent": 35.5
+          },
+          {
+            "id": "E-002",
+            "region": "EMEA",
+            "latency_ms": 45,
+            "traffic_percent": 20.0
+          },
+          {
+            "id": "E-003",
+            "region": "AMER",
+            "latency_ms": 28,
+            "traffic_percent": 44.5
+          }
+        ]
+      }
+    },
+    "microservices_registry": {
+      "core_services": [
+        {
+          "service_name": "AuthSync",
+          "repo": "git://internal/auth-sync.git",
+          "language": "Golang",
+          "version": "v3.1.2-stable",
+          "endpoints": [
+            "/v1/login",
+            "/v1/validate",
+            "/v1/mfa-trigger"
+          ],
+          "dependencies": [
+            "Redis-Cluster-01",
+            "PostgreSQL-Main"
+          ],
+          "auto_scaling": {
+            "min_pods": 5,
+            "max_pods": 50,
+            "cpu_threshold_percent": 75
+          }
+        },
+        {
+          "service_name": "InventoryMaster",
+          "repo": "git://internal/inv-master.git",
+          "language": "Golang",
+          "version": "v4.0.0-beta",
+          "endpoints": [
+            "/v2/stock",
+            "/v2/reorder",
+            "/v2/batch-update"
+          ],
+          "dependencies": [
+            "Consistent-Hash-Ring-A"
+          ],
+          "metrics": {
+            "p95_latency": "14ms",
+            "error_rate": 0.0012
+          }
+        }
+      ]
+    },
+    "big_data_payload": {
+      "batch_processing_job_id": "JOB-2026-05-03-ALPHA",
+      "records": [
+        {
+          "entity": "SKU-9988-YONEX",
+          "attributes": {
+            "category": "Badminton",
+            "sub_category": "Rackets",
+            "specs": {
+              "weight": "4U",
+              "grip_size": "G5",
+              "tension_lbs": 28,
+              "balance": "Head Heavy"
+            }
+          },
+          "historical_sales": [
+            {
+              "month": "Jan",
+              "units": 150,
+              "revenue": 120000
+            },
+            {
+              "month": "Feb",
+              "units": 180,
+              "revenue": 144000
+            },
+            {
+              "month": "Mar",
+              "units": 210,
+              "revenue": 168000
+            },
+            {
+              "month": "Apr",
+              "units": 195,
+              "revenue": 156000
+            }
+          ]
+        },
+        {
+          "entity": "SKU-5544-AWS-CERT",
+          "attributes": {
+            "category": "Education",
+            "sub_category": "Certifications",
+            "details": {
+              "code": "DVA-C02",
+              "provider": "AWS",
+              "curriculum_version": "2026.1"
+            }
+          },
+          "user_engagement": {
+            "active_students": 4500,
+            "pass_rate_percent": 82.5,
+            "avg_study_hours": 120
+          }
+        }
+      ]
+    },
+    "security_and_compliance": {
+      "active_policies": [
+        "GDPR",
+        "HIPAA",
+        "SOC2-TYPE2"
+      ],
+      "encryption_standards": {
+        "at_rest": "AES-256-GCM",
+        "in_transit": "TLS-1.3",
+        "key_rotation_days": 30
+      },
+      "audit_trail": [
+        {
+          "ts": "2026-05-03T09:00:01Z",
+          "usr": "sys_admin",
+          "act": "DB_BACKUP_INITIATED"
+        },
+        {
+          "ts": "2026-05-03T09:15:22Z",
+          "usr": "sec_bot",
+          "act": "BRUTE_FORCE_PREVENTION_TRIGGERED",
+          "source_ip": "185.x.x.x"
+        },
+        {
+          "ts": "2026-05-03T10:00:45Z",
+          "usr": "dev_lead",
+          "act": "PROD_CONFIG_CHANGE",
+          "key": "REPLICATION_FACTOR",
+          "old": 2,
+          "new": 3
+        }
+      ]
+    },
+    "telemetry": {
+      "cluster_health": "GREEN",
+      "active_connections": 124500,
+      "cpu_load_avg": [
+        0.45,
+        0.52,
+        0.48
+      ],
+      "memory_usage_gb": 1024.8,
+      "disk_io_iops": 45000
+    }
+  }
+}

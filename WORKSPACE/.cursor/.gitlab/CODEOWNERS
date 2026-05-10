@@ -1,0 +1,7 @@
+# GitLab CODEOWNERS: space-separated @usernames (no commas). Last matching pattern wins.
+# Default owners for the repository.
+* @Cris.Evans @Kyle.Fender @Steve.Vaughan @datrey @Santosh.Gamini @mgalvin @Emery.Fitzpatrick @P.Karthikeyan @rracharla @ryandsouza
+
+# Owners for CODEOWNERS files (listed after * so these paths take precedence).
+/.gitlab/CODEOWNERS @Cris.Evans @Kyle.Fender @Steve.Vaughan @datrey @Santosh.Gamini @mgalvin @Emery.Fitzpatrick @P.Karthikeyan @rracharla @ryandsouza
+/CODEOWNERS @Cris.Evans @Kyle.Fender @Steve.Vaughan @datrey @Santosh.Gamini @mgalvin @Emery.Fitzpatrick @P.Karthikeyan @rracharla @ryandsouza
